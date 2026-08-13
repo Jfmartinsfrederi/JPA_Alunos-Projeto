@@ -28,15 +28,33 @@ public class GerenciarAlunoService {
 
     public void excluirAlunoByName(String name){
 
-        em.getTransaction().begin();
-        List<Aluno> listAluno = alunoDao.findByName(name);
-        if (listAluno.isEmpty()) {
-            throw new NoSuchElementException("Aluno não encontrado:" + name);
-        }
-        Aluno aluno= listAluno.getFirst();
-        alunoDao.excluir(aluno);
-        em.getTransaction().commit();
 
+        try {
+
+            em.getTransaction().begin();
+
+            List<Aluno> listAluno = alunoDao.findByName(name);
+
+            if (listAluno.isEmpty()) {
+                throw new NoSuchElementException(
+                        "Aluno não encontrado: " + name
+                );
+            }
+
+            Aluno aluno = listAluno.getFirst();
+
+            alunoDao.excluir(aluno);
+
+            em.getTransaction().commit();
+
+        } catch (Exception e) {
+
+            if (em.getTransaction().isActive()) {
+                em.getTransaction().rollback();
+            }
+
+            throw e;
+        }
 
     }
 

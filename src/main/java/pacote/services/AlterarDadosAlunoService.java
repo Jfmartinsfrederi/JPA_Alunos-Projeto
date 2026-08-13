@@ -19,6 +19,9 @@ public class AlterarDadosAlunoService {
 
     public void alterarNome(String name, String novoNome){
 
+        try {
+
+
         em.getTransaction().begin();
         List<Aluno> listAluno= alunoDao.findByName(name);
         if (listAluno.isEmpty()) {
@@ -27,69 +30,113 @@ public class AlterarDadosAlunoService {
         Aluno aluno= listAluno.getFirst();
         aluno.setNome(novoNome);
         em.getTransaction().commit();
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+            throw e;
+        }
 
     }
 
     public void alterarRa(String name, String novoRa){
 
-        em.getTransaction().begin();
-        List<Aluno> listAluno= alunoDao.findByName(name);
-        if (listAluno.isEmpty()) {
-            throw new NoSuchElementException("Aluno não encontrado:" + name);
+        try {
+            em.getTransaction().begin();
+
+            List<Aluno> listAluno = alunoDao.findByName(name);
+            if (listAluno.isEmpty()) {
+                throw new NoSuchElementException("Aluno não encontrado:" + name);
+            }
+            Aluno aluno = listAluno.getFirst();
+            aluno.setRa(novoRa);
+            em.getTransaction().commit();
         }
-        Aluno aluno= listAluno.getFirst();
-        aluno.setRa(novoRa);
-        em.getTransaction().commit();
+        catch (Exception e) {
+            if (em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+            throw e;
+        }
 
     }
 
     public void alterarEmail(String name,String novoEmail){
 
-        em.getTransaction().begin();
-        List<Aluno> listAluno = alunoDao.findByName(name);
-        if (listAluno.isEmpty()) {
-            throw new NoSuchElementException("Aluno não encontrado:" + name);
+        try {
+            em.getTransaction().begin();
+            List<Aluno> listAluno = alunoDao.findByName(name);
+            if (listAluno.isEmpty()) {
+                throw new NoSuchElementException("Aluno não encontrado:" + name);
+            }
+            Aluno aluno= listAluno.getFirst();
+            aluno.setEmail(novoEmail);
+            em.getTransaction().commit();
         }
-        Aluno aluno= listAluno.getFirst();
-        aluno.setEmail(novoEmail);
-        em.getTransaction().commit();
+        catch (Exception e) {
+            if (em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+            throw e;
+        }
 
     }
     public void alterarNota1(String name,String novaNota1){
 
-        em.getTransaction().begin();
-        List<Aluno> listAluno = alunoDao.findByName(name);
-        if (listAluno.isEmpty()) {
-            throw new NoSuchElementException("Aluno não encontrado:" + name);
+        try {
+            em.getTransaction().begin();
+            List<Aluno> listAluno = alunoDao.findByName(name);
+            if (listAluno.isEmpty()) {
+                throw new NoSuchElementException("Aluno não encontrado:" + name);
+            }
+            Aluno aluno= listAluno.getFirst();
+            aluno.setNota1(new BigDecimal(novaNota1));
+            em.getTransaction().commit();
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+            throw e;
         }
-        Aluno aluno= listAluno.getFirst();
-        aluno.setNota1(new BigDecimal(novaNota1));
-        em.getTransaction().commit();
 
     }
     public void alterarNota2(String name, String novaNota2){
 
-        em.getTransaction().begin();
-        List<Aluno> listAluno = alunoDao.findByName(name);
-        if (listAluno.isEmpty()) {
-            throw new NoSuchElementException("Aluno não encontrado:" + name);
+        try {
+            em.getTransaction().begin();
+            List<Aluno> listAluno = alunoDao.findByName(name);
+            if (listAluno.isEmpty()) {
+                throw new NoSuchElementException("Aluno não encontrado:" + name);
+            }
+            Aluno aluno= listAluno.getFirst();
+            aluno.setNota2(new BigDecimal(novaNota2));
+            em.getTransaction().commit();
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+            throw e;
         }
-        Aluno aluno= listAluno.getFirst();
-        aluno.setNota1(new BigDecimal(novaNota2));
-        em.getTransaction().commit();
 
     }
 
     public void alterarNota3(String name,String novaNota3){
 
-        em.getTransaction().begin();
-        List<Aluno> listAluno = alunoDao.findByName(name);
-        if (listAluno.isEmpty()) {
-            throw new NoSuchElementException("Aluno não encontrado:" + name);
+        try {
+            em.getTransaction().begin();
+            List<Aluno> listAluno = alunoDao.findByName(name);
+            if (listAluno.isEmpty()) {
+                throw new NoSuchElementException("Aluno não encontrado:" + name);
+            }
+            Aluno aluno= listAluno.getFirst();
+            aluno.setNota3(new BigDecimal(novaNota3));
+            em.getTransaction().commit();
+        } catch (Exception e) {
+            if (em.getTransaction().isActive()){
+                em.getTransaction().rollback();
+            }
+            throw e;
         }
-        Aluno aluno= listAluno.getFirst();
-        aluno.setNota1(new BigDecimal(novaNota3));
-        em.getTransaction().commit();
 
     }
 
